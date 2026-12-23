@@ -3,399 +3,521 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anqi's Portfolio</title>
+    <title>Anqi — Video Creator & Social Media</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
-
-        :root {
-            --primary: #d88fff;
-        }
-
-        body {
-            font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            cursor: default;
-            background-color: #020617;
-            color: #cbd5e1;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4, .font-display {
-            font-family: 'Space Grotesk', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #020617; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #d88fff; }
-
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        @keyframes grain {
-            0%, 100% { transform: translate(0, 0); }
-            10% { transform: translate(-5%, -10%); }
-            20% { transform: translate(-15%, 5%); }
-            30% { transform: translate(7%, -25%); }
-            40% { transform: translate(-5%, 25%); }
-            50% { transform: translate(-15%, 10%); }
-            60% { transform: translate(15%, 0%); }
-            70% { transform: translate(0%, 15%); }
-            80% { transform: translate(3%, 35%); }
-            90% { transform: translate(-10%, 10%); }
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .animate-gradient { background-size: 200% auto; animation: gradient 4s linear infinite; }
-        .animate-marquee { animation: marquee 40s linear infinite; }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            filter: blur(5px);
-            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform, filter;
-        }
-        .reveal.active { opacity: 1; transform: translateY(0); filter: blur(0); }
-
-        .delay-child-1 { transition-delay: 0.1s; }
-        .delay-child-2 { transition-delay: 0.2s; }
-        .delay-child-3 { transition-delay: 0.3s; }
-        .delay-child-4 { transition-delay: 0.4s; }
-
-        .animate-entrance-up { animation: entranceUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-        @keyframes entranceUp {
-            from { opacity: 0; transform: translateY(40px); filter: blur(5px); }
-            to { opacity: 1; transform: translateY(0); filter: blur(0); }
-        }
-
-        .delay-200 { animation-delay: 0.2s; }
-
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .stroke-text { -webkit-text-stroke: 1px #475569; color: transparent; }
-
-        .hover-lift { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease; }
-        .hover-lift:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px -10px rgba(216, 143, 255, 0.2); }
-
-        .card-glow { transition: all 0.3s ease; }
-        .card-glow:hover { box-shadow: 0 0 30px rgba(216, 143, 255, 0.15); border-color: rgba(216, 143, 255, 0.4); }
-
-        .image-card { overflow: hidden; transition: border-color 0.4s ease, box-shadow 0.4s ease; }
-        .image-card img { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease; }
-        .image-card:hover img { transform: scale(1.08); }
-        .image-card:hover { border-color: rgba(216, 143, 255, 0.5); box-shadow: 0 10px 30px -5px rgba(216, 143, 255, 0.2); }
-
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 50%;
-            background-color: #d88fff; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); transform: translateX(-50%);
-        }
-        .nav-link:hover::after { width: 100%; }
-
-        .selection-purple::selection { background: #d88fff; color: #000; }
-        .perspective-container { perspective: 1000px; }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { dark: '#020617', brand: '#d88fff', brandDark: '#a76ac7' }
+                    colors: {
+                        paper: '#F6F4EF',
+                        ink: '#1A1918',
+                        muted: '#666560',
+                        line: '#E2DFD7',
+                        accent: '#B84A39',
+                    },
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', '"Noto Sans SC"', 'Georgia', 'serif'],
+                        sans: ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+                    }
                 }
             }
         }
     </script>
+    <style>
+        body {
+            background-color: #F6F4EF;
+            color: #1A1918;
+            font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .work-card .work-img {
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .work-card:hover .work-img {
+            transform: scale(1.04);
+        }
+    </style>
 </head>
-<body class="bg-dark text-slate-300 antialiased selection-purple overflow-x-hidden">
+<body class="bg-paper text-ink selection:bg-accent selection:text-paper overflow-x-hidden">
 
-    <!-- Ambient Background -->
-    <div class="fixed inset-0 z-0 pointer-events-none">
-        <div class="absolute top-[-20%] left-[-10%] w-[800px] h-[800px] bg-purple-900/20 rounded-full blur-[120px] animate-pulse" style="animation-duration: 8s;"></div>
-        <div class="absolute bottom-[-20%] right-[-10%] w-[800px] h-[800px] bg-fuchsia-900/10 rounded-full blur-[120px]"></div>
-        <div class="absolute inset-0 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] animate-[grain_8s_steps(10)_infinite]"></div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 top-0 start-0 glass-panel transition-all duration-300" id="navbar">
-        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-            <a href="#" class="flex items-center space-x-3 group">
-                <span class="self-center text-xl font-display font-semibold whitespace-nowrap text-white group-hover:text-brand transition-colors tracking-tight">Dream with Anqi.</span>
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-serif text-2xl tracking-tight text-ink hover:text-accent transition-colors">
+                Anqi.
             </a>
 
-            <div class="flex md:order-2 space-x-3 md:space-x-0 items-center">
-                <button type="button" id="lang-switch" class="mr-4 px-3 py-1.5 rounded-full border border-slate-700 bg-slate-800/50 hover:bg-slate-700/50 text-xs font-bold transition-all flex items-center gap-2 group hover:border-brand/50">
-                    <span id="btn-en" class="text-brand transition-colors">EN</span>
-                    <span class="w-[1px] h-3 bg-slate-600"></span>
-                    <span id="btn-cn" class="text-slate-500 transition-colors group-hover:text-slate-300">中</span>
-                </button>
+            <nav class="hidden md:flex items-center gap-8 text-sm text-muted">
+                <a href="#work" class="hover:text-ink transition-colors">
+                    <span class="lang-en">Work</span>
+                    <span class="lang-cn hidden">作品</span>
+                </a>
+                <a href="#instagram" class="hover:text-ink transition-colors">
+                    <span class="lang-en">Instagram</span>
+                    <span class="lang-cn hidden">Instagram</span>
+                </a>
+                <a href="#experience" class="hover:text-ink transition-colors">
+                    <span class="lang-en">Experience</span>
+                    <span class="lang-cn hidden">经历</span>
+                </a>
+                <a href="#about" class="hover:text-ink transition-colors">
+                    <span class="lang-en">About</span>
+                    <span class="lang-cn hidden">关于</span>
+                </a>
+                <a href="#contact" class="hover:text-ink transition-colors">
+                    <span class="lang-en">Contact</span>
+                    <span class="lang-cn hidden">联系</span>
+                </a>
+            </nav>
 
-                <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-400 rounded-lg md:hidden hover:bg-white/10 focus:outline-none transition-colors" aria-controls="navbar-default" aria-expanded="false">
-                    <span class="sr-only">Open main menu</span>
-                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
-                    </svg>
+            <div class="flex items-center gap-3">
+                <button type="button" id="lang-switch" class="px-3 py-1 rounded-full border border-line bg-white/70 hover:border-ink text-xs font-medium transition-colors flex items-center gap-2">
+                    <span id="btn-en" class="text-ink font-semibold">EN</span>
+                    <span class="text-line">/</span>
+                    <span id="btn-cn" class="text-muted">中</span>
                 </button>
-            </div>
-
-            <div class="hidden w-full md:block md:w-auto md:order-1" id="navbar-default">
-                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 md:mt-0 text-sm">
-                    <li><a href="#about" class="block py-2 px-3 text-white hover:text-brand transition-colors nav-link"><span class="lang-en">About</span><span class="lang-cn hidden">关于</span></a></li>
-                    <li><a href="#work" class="block py-2 px-3 text-slate-400 hover:text-brand transition-colors nav-link"><span class="lang-en">Work</span><span class="lang-cn hidden">作品</span></a></li>
-                    <li><a href="#experience" class="block py-2 px-3 text-slate-400 hover:text-brand transition-colors nav-link"><span class="lang-en">Experience</span><span class="lang-cn hidden">经历</span></a></li>
-                    <li><a href="#education" class="block py-2 px-3 text-slate-400 hover:text-brand transition-colors nav-link"><span class="lang-en">Education</span><span class="lang-cn hidden">教育</span></a></li>
-                    <li><a href="#contact" class="block py-2 px-3 text-slate-400 hover:text-brand transition-colors nav-link"><span class="lang-en">Contact</span><span class="lang-cn hidden">联系</span></a></li>
-                </ul>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="relative z-10 min-h-screen flex items-center justify-center pt-20 px-6">
-        <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="space-y-8 animate-entrance-up">
-                <div class="inline-flex items-center px-3 py-1 rounded-full border border-brand/30 bg-brand/10 text-brand text-xs font-medium uppercase tracking-wider">
-                    <span class="w-1.5 h-1.5 rounded-full bg-brand mr-2 animate-pulse"></span>
-                    <span class="lang-en">italki Social Media Team (2026–Present)</span>
-                    <span class="lang-cn hidden">italki Social Media Team（2026–至今）</span>
-                </div>
-
-                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tighter text-white font-display">
-                    <span class="lang-en">Content <br/></span>
-                    <span class="lang-cn hidden">内容 <br/></span>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#d88fff] via-purple-400 to-[#d88fff] animate-gradient">
-                        <span class="lang-en">Creator</span>
-                        <span class="lang-cn hidden">创作者</span>
-                    </span>
-                </h1>
-
-                <p class="text-lg text-slate-400 max-w-lg leading-relaxed border-l-2 border-brand/50 pl-6">
-                    <span class="lang-en">Instagram Video Creation, Editing, Content Scheduling & Operations at italki.</span>
-                    <span class="lang-cn hidden">负责 italki Instagram 视频创作、剪辑、内容排期与日常运营</span>
-                </p>
-
-                <div class="flex flex-wrap gap-4 pt-2">
-                    <a href="#work" class="px-8 py-3.5 rounded-full bg-[#d88fff] text-slate-950 font-bold hover:bg-white transition-all duration-300 hover:scale-105">
-                        <span class="lang-en">View Projects</span>
-                        <span class="lang-cn hidden">查看作品</span>
-                    </a>
-                    <a href="#contact" class="px-8 py-3.5 rounded-full border border-slate-700 hover:border-[#d88fff] text-white transition-all duration-300 hover:bg-[#d88fff]/10">
-                        <span class="lang-en">Contact Me</span>
-                        <span class="lang-cn hidden">联系我</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="relative animate-entrance-up delay-200 hidden md:block group perspective-container">
-                <div class="relative w-full aspect-[4/5] mx-auto max-w-md transform transition-transform duration-700 group-hover:rotate-y-6 animate-float">
-                    <div class="absolute -inset-4 border border-[#d88fff]/30 rounded-2xl -z-10 rotate-6 translate-x-4 translate-y-4"></div>
-                    <div class="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl bg-slate-800 rotate-3 group-hover:rotate-0 transition-all duration-500">
-                        <img src="https://i.imgur.com/1UrANJ1.jpeg" alt="Creative Portrait" class="object-cover w-full h-full saturate-[0.6] group-hover:saturate-100 transition-all duration-500">
-                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/90 to-transparent">
-                            <p class="text-white font-medium text-lg">Anqi</p>
-                            <p class="text-xs text-brand tracking-wider uppercase">Instagram Video & Social Ops</p>
-                        </div>
+    <main class="max-w-6xl mx-auto px-6">
+        <!-- Hero Section -->
+        <section class="py-16 md:py-24 border-b border-line">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-accent font-medium">
+                        <span class="w-2 h-2 rounded-full bg-accent"></span>
+                        <span class="lang-en">italki Social Media Team · 2026–Present</span>
+                        <span class="lang-cn hidden">italki 社媒团队 · 2026–至今</span>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="relative z-10 py-24 px-6 border-t border-slate-800/50 bg-slate-950/50">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-                <div class="md:col-span-4 space-y-6 reveal">
-                    <h2 class="text-4xl font-display font-bold text-white"><span class="lang-en">Who Am I?</span><span class="lang-cn hidden">我是谁？</span></h2>
-                    <div class="h-1 w-20 bg-[#d88fff] rounded-full"></div>
-                    <div class="rounded-2xl overflow-hidden mt-8 aspect-square relative group border border-slate-800 hover-lift card-glow">
-                        <img src="https://i.imgur.com/697tHCu.jpeg" alt="Personal vibe" class="object-cover w-full h-full saturate-[0.4] group-hover:saturate-100 transition-all duration-700">
+                    <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl leading-[0.95] tracking-tight text-ink">
+                        <span class="lang-en">Video creator<br><em class="italic text-accent">&</em> social storyteller.</span>
+                        <span class="lang-cn hidden">视频创作者<br><em class="italic text-accent">与</em> 社媒内容运营。</span>
+                    </h1>
+
+                    <p class="text-base md:text-lg text-muted max-w-2xl leading-relaxed pt-2">
+                        <span class="lang-en">Currently driving video content creation, editing, content scheduling, and day-to-day operations for the <strong class="text-ink font-medium">italki Instagram</strong> account—building on years of ad production, scripting, and multilingual storytelling.</span>
+                        <span class="lang-cn hidden">目前在 <strong class="text-ink font-medium">italki Social Media Team</strong> 负责 Instagram 账号的视频内容创作、剪辑、内容排期与日常运营，结合过往广告制作、脚本策划与多语内容经验。</span>
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 pt-4">
+                        <a href="#work" class="px-6 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors">
+                            <span class="lang-en">Selected Works</span>
+                            <span class="lang-cn hidden">浏览作品</span>
+                        </a>
+                        <a href="https://www.instagram.com/italki/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-ink/20 text-ink text-sm font-medium hover:border-ink transition-colors">
+                            <span class="lang-en">italki Instagram ↗</span>
+                            <span class="lang-cn hidden">访问 italki Instagram ↗</span>
+                        </a>
                     </div>
                 </div>
 
-                <div class="md:col-span-8 space-y-6 text-lg text-slate-300 leading-relaxed font-light reveal delay-child-1">
-                    <p>
-                        <span class="lang-en">Still at <strong class="text-white">italki</strong>, I moved into the <strong class="text-brand">Social Media Team (2026–Present)</strong>, leading video content creation, editing, content scheduling, and day-to-day operations for the italki Instagram account—building on my prior video ads production work (2023–2025).</span>
-                        <span class="lang-cn hidden">我目前依然在 <strong class="text-white">italki</strong>，现已转入 <strong class="text-brand">Social Media Team（2026–至今）</strong>，负责 italki Instagram 账号的视频内容创作、剪辑、内容排期与日常运营（延展自 2023–2025 年的广告视频制作经验）。</span>
-                    </p>
-                    <p>
-                        <span class="lang-en">I love pop culture and stage arts promotion. Previously across studios and MCNs, I worked on campaigns for <strong class="text-white">Sweaty Betty, Kao, and Dyson</strong>, and collaborated with <span class="text-brand">花小雕</span>, <span class="text-brand">郑鑫Echo</span>, and <span class="text-brand">Yawning Lion</span>.</span>
-                        <span class="lang-cn hidden">热爱流行文化与舞台艺术宣传。此前在工作室与 MCN 机构积累了丰富经验，曾参与 <strong class="text-white">Sweaty Betty、Kao（花王）、Dyson</strong> 等品牌内容，并与 <span class="text-brand">花小雕</span>、<span class="text-brand">郑鑫Echo</span>、<span class="text-brand">Yawning Lion</span> 合作。</span>
-                    </p>
-                    <p class="text-sm text-slate-500 italic border-l-2 border-brand pl-4 py-2 bg-white/5 rounded-r-lg">
-                        <span class="lang-en">Documentary work "Mi Nombre Es..." was shortlisted by the Spanish Equality Department Women's Association. Since 2021, I also co-host an independent channel and volunteer with grassroots social organizations.</span>
-                        <span class="lang-cn hidden">参与制作的纪录片《Mi Nombre Es...》曾入围西班牙平等部妇女协会奖项；2021 年起与朋友共创独立频道，并长期参与公益社媒传播与街头采访。</span>
-                    </p>
+                <div class="lg:col-span-4">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-line border border-line">
+                        <img
+                            src="https://i.imgur.com/1UrANJ1.jpeg"
+                            alt="Anqi Portrait"
+                            onerror="this.src='https://placehold.co/600x750/E2DFD7/1A1918?text=Anqi'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Marquee -->
-    <section class="py-16 border-y border-slate-800 bg-slate-900/30 overflow-hidden relative reveal">
-        <div class="relative flex overflow-x-hidden group">
-            <div class="animate-marquee whitespace-nowrap flex space-x-16 items-center">
-                <span class="text-5xl font-display font-bold text-slate-800 uppercase hover:text-brand transition-colors">Instagram Reels</span>
-                <span class="text-5xl font-display font-bold stroke-text hover:text-white transition-colors">Content Scheduling</span>
-                <span class="text-5xl font-display font-bold text-slate-800 uppercase hover:text-brand transition-colors">Adobe Premiere</span>
-                <span class="text-5xl font-display font-bold stroke-text hover:text-white transition-colors">Final Cut Pro X</span>
-                <span class="text-5xl font-display font-bold text-slate-800 uppercase hover:text-brand transition-colors">After Effects</span>
-                <span class="text-5xl font-display font-bold stroke-text hover:text-white transition-colors">Spanish (B2-C1)</span>
-                <span class="text-5xl font-display font-bold text-slate-800 uppercase hover:text-brand transition-colors">Instagram Reels</span>
-                <span class="text-5xl font-display font-bold stroke-text hover:text-white transition-colors">Content Scheduling</span>
-                <span class="text-5xl font-display font-bold text-slate-800 uppercase hover:text-brand transition-colors">Adobe Premiere</span>
-                <span class="text-5xl font-display font-bold stroke-text hover:text-white transition-colors">Final Cut Pro X</span>
-                <span class="text-5xl font-display font-bold text-slate-800 uppercase hover:text-brand transition-colors">After Effects</span>
-                <span class="text-5xl font-display font-bold stroke-text hover:text-white transition-colors">Spanish (B2-C1)</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Selected Works -->
-    <section id="work" class="relative z-10 py-24 px-6">
-        <div class="max-w-6xl mx-auto space-y-12">
-            <div class="flex justify-between items-end reveal">
+        <!-- Selected Works -->
+        <section id="work" class="py-20 md:py-28 border-b border-line">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
                 <div>
-                    <h2 class="text-5xl font-display font-bold text-white mb-2"><span class="lang-en">Selected Works</span><span class="lang-cn hidden">精选作品</span></h2>
-                    <p class="text-slate-500"><span class="lang-en">Curated video projects, social reels & campaigns</span><span class="lang-cn hidden">视频项目、社媒短视频 & 商业广告系列</span></p>
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted mb-2">01 / Selected Works</p>
+                    <h2 class="font-serif text-4xl md:text-6xl text-ink">
+                        <span class="lang-en">Featured Videos</span>
+                        <span class="lang-cn hidden">精选视频作品</span>
+                    </h2>
                 </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <a href="https://youtu.be/pF9wvpcMUE8" target="_blank" rel="noopener noreferrer" class="group relative block rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 image-card hover-lift reveal">
-                    <div class="aspect-video overflow-hidden bg-slate-800 relative">
-                        <img src="https://i.imgur.com/HTznFi4.jpeg" alt="italki Series" class="w-full h-full object-cover saturate-[0.4] group-hover:saturate-100">
-                    </div>
-                    <div class="p-6 bg-slate-900/90">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-white group-hover:text-brand transition-colors"><span class="lang-en">italki Learning Progress Series</span><span class="lang-cn hidden">italki 学习进度系列广告</span></h3>
-                            <span class="text-xs font-mono text-slate-500 border border-slate-700 px-2 py-1 rounded">2024</span>
-                        </div>
-                        <p class="text-slate-400 text-sm"><span class="lang-en">Scripting, Editing, Packaging, Actor managing.</span><span class="lang-cn hidden">脚本撰写、剪辑、包装、演员管理。</span></p>
-                    </div>
-                </a>
-
-                <a href="https://www.youtube.com/watch?v=zBFckrfpnQY&t=2s" target="_blank" rel="noopener noreferrer" class="group relative block rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 image-card hover-lift reveal delay-child-1">
-                    <div class="aspect-video overflow-hidden bg-slate-800 relative">
-                        <img src="https://i.imgur.com/6W2Ma6x.jpeg" alt="italki Ad" class="w-full h-full object-cover saturate-[0.4] group-hover:saturate-100">
-                    </div>
-                    <div class="p-6 bg-slate-900/90">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-white group-hover:text-brand transition-colors"><span class="lang-en">italki Plus Launch Video</span><span class="lang-cn hidden">italki Plus 发布视频</span></h3>
-                            <span class="text-xs font-mono text-slate-500 border border-slate-700 px-2 py-1 rounded">2024</span>
-                        </div>
-                        <p class="text-slate-400 text-sm"><span class="lang-en">Scriptwriting, editing, VO artist recruiting, MG effects.</span><span class="lang-cn hidden">脚本撰写、剪辑、配音演员招聘、MG动画特效。</span></p>
-                    </div>
-                </a>
-
-                <!-- Project 3: Original frame crop (replace ./assets/7TVMlFMXuFI-frame.jpg with your saved clean frame) -->
-                <a href="https://www.youtube.com/watch?v=7TVMlFMXuFI" target="_blank" rel="noopener noreferrer" class="group relative block rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 image-card hover-lift reveal delay-child-2">
-                    <div class="aspect-video overflow-hidden bg-slate-800 relative">
-                        <img src="./assets/7TVMlFMXuFI-frame.jpg" alt="Bucket List Split-Screen Frame" class="w-full h-full object-cover saturate-[0.55] group-hover:saturate-100">
-                    </div>
-                    <div class="p-6 bg-slate-900/90">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-white group-hover:text-brand transition-colors"><span class="lang-en">Bucket List Campaign (YouTube)</span><span class="lang-cn hidden">Bucket List 主题视频案例</span></h3>
-                            <span class="text-xs font-mono text-brand border border-brand/40 px-2 py-1 rounded">NEW</span>
-                        </div>
-                        <p class="text-slate-400 text-sm"><span class="lang-en">Split-screen storytelling, editing & social adaptation.</span><span class="lang-cn hidden">分屏叙事、剪辑与社媒传播适配。</span></p>
-                    </div>
-                </a>
-
-                <a href="https://vimeo.com/389304691" target="_blank" rel="noopener noreferrer" class="group relative block rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 image-card hover-lift reveal delay-child-3">
-                    <div class="aspect-video overflow-hidden bg-slate-800 relative">
-                        <img src="https://i.imgur.com/iwb4Nk1.jpeg" alt="Documentary" class="w-full h-full object-cover saturate-[0.4] group-hover:saturate-100">
-                    </div>
-                    <div class="p-6 bg-slate-900/90">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-white group-hover:text-brand transition-colors"><span class="lang-en">Mi Nombre Es... (Documentary)</span><span class="lang-cn hidden">《Mi Nombre Es...》纪录片</span></h3>
-                            <span class="text-xs font-mono text-slate-500 border border-slate-700 px-2 py-1 rounded">Doc</span>
-                        </div>
-                        <p class="text-slate-400 text-sm"><span class="lang-en">Shortlisted by the Spanish Equality Department Women's Association.</span><span class="lang-cn hidden">入围西班牙平等部妇女协会奖项。</span></p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="relative z-10 py-20 px-6 border-t border-slate-800/50 bg-slate-950/40">
-        <div class="max-w-6xl mx-auto space-y-6 reveal">
-            <h2 class="text-4xl font-display font-bold text-white"><span class="lang-en">Experience</span><span class="lang-cn hidden">经历</span></h2>
-
-            <div class="rounded-2xl border border-brand/30 bg-slate-900/70 p-6 md:p-8 space-y-4">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 class="text-2xl font-bold text-white">
-                        <span class="lang-en">italki — Social Media Team (Instagram Video & Ops)</span>
-                        <span class="lang-cn hidden">italki — Social Media Team（Instagram 视频创作与运营）</span>
-                    </h3>
-                    <span class="text-xs font-mono text-brand border border-brand/40 px-2.5 py-1 rounded-full">2026 – Present · 2026–至今</span>
-                </div>
-                <p class="text-slate-300 text-sm md:text-base">
-                    <span class="lang-en">Own video content creation, editing, content scheduling, and day-to-day operations for the italki Instagram account.</span>
-                    <span class="lang-cn hidden">负责 italki Instagram 账号的视频内容创作、剪辑、内容排期与日常运营。</span>
+                <p class="text-sm text-muted max-w-xs">
+                    <span class="lang-en">Brand campaigns, social reels, and documentary storytelling.</span>
+                    <span class="lang-cn hidden">涵盖品牌广告、社媒短视频与纪录片创作。</span>
                 </p>
+            </div>
 
-                <div class="pt-3 border-t border-slate-800 flex flex-wrap items-baseline justify-between gap-2 text-sm text-slate-400">
-                    <span>
-                        <span class="lang-en">italki — Video Ads Producer (Scripting, VO, MG Motion)</span>
-                        <span class="lang-cn hidden">italki — 视频广告制作人（脚本、配音统筹、MG 包装）</span>
-                    </span>
-                    <span class="font-mono text-xs text-slate-500">2023 – 2025</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+                <!-- Work 1: New 7TVMlFMXuFI -->
+                <a href="https://www.youtube.com/watch?v=7TVMlFMXuFI" target="_blank" rel="noopener noreferrer" class="work-card group block reveal">
+                    <div class="aspect-video rounded-2xl overflow-hidden bg-line relative mb-4">
+                        <img
+                            src="https://i.ytimg.com/vi/7TVMlFMXuFI/hqdefault.jpg"
+                            alt="Bucket List Split-Screen Campaign"
+                            onerror="this.src='https://placehold.co/800x450/E2DFD7/1A1918?text=7TVMlFMXuFI'"
+                            class="work-img w-full h-full object-cover"
+                        >
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-accent text-paper text-[11px] font-medium">NEW</span>
+                    </div>
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-ink group-hover:text-accent transition-colors">
+                                <span class="lang-en">Bucket List Split-Screen Campaign</span>
+                                <span class="lang-cn hidden">Bucket List 分屏主题视频</span>
+                            </h3>
+                            <p class="text-sm text-muted mt-1">
+                                <span class="lang-en">Concept, editing & social-first pacing</span>
+                                <span class="lang-cn hidden">概念策划、剪辑与社媒节奏适配</span>
+                            </p>
+                        </div>
+                        <span class="text-xs font-medium text-muted pt-2 shrink-0">YouTube ↗</span>
+                    </div>
+                </a>
+
+                <!-- Work 2 -->
+                <a href="https://youtu.be/pF9wvpcMUE8" target="_blank" rel="noopener noreferrer" class="work-card group block reveal">
+                    <div class="aspect-video rounded-2xl overflow-hidden bg-line relative mb-4">
+                        <img
+                            src="https://i.imgur.com/HTznFi4.jpeg"
+                            alt="italki Learning Progress Series"
+                            onerror="this.src='https://placehold.co/800x450/E2DFD7/1A1918?text=italki+Series'"
+                            class="work-img w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-ink group-hover:text-accent transition-colors">
+                                <span class="lang-en">italki Learning Progress Series</span>
+                                <span class="lang-cn hidden">italki 学习进度系列广告</span>
+                            </h3>
+                            <p class="text-sm text-muted mt-1">
+                                <span class="lang-en">Scripting, editing, packaging & actor management</span>
+                                <span class="lang-cn hidden">脚本撰写、剪辑包装与演员统筹</span>
+                            </p>
+                        </div>
+                        <span class="text-xs font-medium text-muted pt-2 shrink-0">YouTube ↗</span>
+                    </div>
+                </a>
+
+                <!-- Work 3 -->
+                <a href="https://www.youtube.com/watch?v=zBFckrfpnQY&t=2s" target="_blank" rel="noopener noreferrer" class="work-card group block reveal">
+                    <div class="aspect-video rounded-2xl overflow-hidden bg-line relative mb-4">
+                        <img
+                            src="https://i.imgur.com/6W2Ma6x.jpeg"
+                            alt="italki Plus Launch Video"
+                            onerror="this.src='https://placehold.co/800x450/E2DFD7/1A1918?text=italki+Plus'"
+                            class="work-img w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-ink group-hover:text-accent transition-colors">
+                                <span class="lang-en">italki Plus Launch Video</span>
+                                <span class="lang-cn hidden">italki Plus 发布视频</span>
+                            </h3>
+                            <p class="text-sm text-muted mt-1">
+                                <span class="lang-en">Scriptwriting, VO recruiting & MG motion graphics</span>
+                                <span class="lang-cn hidden">脚本、配音招募与 MG 动画特效</span>
+                            </p>
+                        </div>
+                        <span class="text-xs font-medium text-muted pt-2 shrink-0">YouTube ↗</span>
+                    </div>
+                </a>
+
+                <!-- Work 4 -->
+                <a href="https://vimeo.com/389304691" target="_blank" rel="noopener noreferrer" class="work-card group block reveal">
+                    <div class="aspect-video rounded-2xl overflow-hidden bg-line relative mb-4">
+                        <img
+                            src="https://i.imgur.com/iwb4Nk1.jpeg"
+                            alt="Mi Nombre Es Documentary"
+                            onerror="this.src='https://placehold.co/800x450/E2DFD7/1A1918?text=Documentary'"
+                            class="work-img w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-ink group-hover:text-accent transition-colors">
+                                <span class="lang-en">Mi Nombre Es... (Documentary)</span>
+                                <span class="lang-cn hidden">《Mi Nombre Es...》纪录片</span>
+                            </h3>
+                            <p class="text-sm text-muted mt-1">
+                                <span class="lang-en">Shortlisted by Spanish Equality Dept. Women's Association</span>
+                                <span class="lang-cn hidden">入围西班牙平等部妇女协会奖项</span>
+                            </p>
+                        </div>
+                        <span class="text-xs font-medium text-muted pt-2 shrink-0">Vimeo ↗</span>
+                    </div>
+                </a>
+
+                <!-- Work 5: Coats Fashion Designer Film -->
+                <a href="https://www.bilibili.com/video/BV1QB4y1C7ek/" target="_blank" rel="noopener noreferrer" class="work-card group block reveal">
+                    <div class="aspect-video rounded-2xl overflow-hidden bg-line relative mb-4">
+                        <img
+                            src="https://i.imgur.com/iUVYylK.jpeg"
+                            alt="Coats Fashion Designer Film"
+                            onerror="this.src='https://placehold.co/800x450/E2DFD7/1A1918?text=Coats+Film'"
+                            class="work-img w-full h-full object-cover"
+                        >
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-paper/95 text-ink text-[11px] font-medium">2021</span>
+                    </div>
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-ink group-hover:text-accent transition-colors">
+                                <span class="lang-en">Coats Fashion Designer Film</span>
+                                <span class="lang-cn hidden">Coats 服装设计师影片</span>
+                            </h3>
+                            <p class="text-sm text-muted mt-1">
+                                <span class="lang-en">Editing, cinematography, motion effects & color grading</span>
+                                <span class="lang-cn hidden">剪辑、摄影、动态特效与调色</span>
+                            </p>
+                        </div>
+                        <span class="text-xs font-medium text-muted pt-2 shrink-0">Bilibili ↗</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Instagram Highlights Section -->
+        <section id="instagram" class="py-20 md:py-28 border-b border-line">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted mb-2">02 / Social Highlights</p>
+                    <h2 class="font-serif text-4xl md:text-6xl text-ink">
+                        <span class="lang-en">Instagram @italki</span>
+                        <span class="lang-cn hidden">Instagram 精选内容</span>
+                    </h2>
+                </div>
+                <a href="https://www.instagram.com/italki/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent transition-colors">
+                    <span class="lang-en">Visit @italki</span>
+                    <span class="lang-cn hidden">访问 @italki 主页</span>
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- IG Post 1 -->
+                <a href="https://www.instagram.com/italki/" target="_blank" rel="noopener noreferrer" class="work-card group block reveal">
+                    <div class="aspect-[9/16] rounded-2xl overflow-hidden bg-ink/5 border border-line relative flex items-center justify-center">
+                        <img
+                            src="https://i.imgur.com/a2NjcrP.jpeg"
+                            alt="Say Thank You Reel Cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/540x960/E2DFD7/1A1918?text=Say+Thank+You+(14.9K)';"
+                            class="work-img w-full h-full object-contain"
+                        >
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-paper/95 text-ink text-[11px] font-medium">Reels</span>
+                    </div>
+                </a>
+
+                <!-- IG Post 2 -->
+                <a href="https://www.instagram.com/italki/" target="_blank" rel="noopener noreferrer" class="work-card group block reveal">
+                    <div class="aspect-[9/16] rounded-2xl overflow-hidden bg-ink/5 border border-line relative flex items-center justify-center">
+                        <img
+                            src="https://i.imgur.com/nP5oHvB.jpeg"
+                            alt="The Switcher Reel Cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/540x960/E2DFD7/1A1918?text=The+Switcher+(5.3K)';"
+                            class="work-img w-full h-full object-contain"
+                        >
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-paper/95 text-ink text-[11px] font-medium">Reels</span>
+                    </div>
+                </a>
+
+                <!-- IG Post 3 -->
+                <a href="https://www.instagram.com/italki/" target="_blank" rel="noopener noreferrer" class="work-card group block reveal">
+                    <div class="aspect-[9/16] rounded-2xl overflow-hidden bg-ink/5 border border-line relative flex items-center justify-center">
+                        <img
+                            src="https://i.imgur.com/L9kTolT.jpeg"
+                            alt="One-Word Challenge Reel Cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/540x960/E2DFD7/1A1918?text=One-Word+(4.9K)';"
+                            class="work-img w-full h-full object-contain"
+                        >
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-paper/95 text-ink text-[11px] font-medium">Reels</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section id="experience" class="py-20 md:py-28 border-b border-line">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-4 reveal">
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted mb-2">03 / Career</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-ink">
+                        <span class="lang-en">Experience</span>
+                        <span class="lang-cn hidden">工作经历</span>
+                    </h2>
+                </div>
+
+                <div class="lg:col-span-8 divide-y divide-line">
+                    <!-- Current Role -->
+                    <div class="pb-10 reveal">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="text-xl font-semibold text-ink">
+                                <span class="lang-en">italki — Social Media Team</span>
+                                <span class="lang-cn hidden">italki — Social Media Team</span>
+                            </h3>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-accent/10 text-accent">
+                                <span class="lang-en">2026 – Present</span>
+                                <span class="lang-cn hidden">2026 – 至今</span>
+                            </span>
+                        </div>
+                        <p class="text-muted leading-relaxed">
+                            <span class="lang-en">Leading video content creation, editing, content scheduling, and day-to-day operations for the italki Instagram account, including Polyglot Conference social content planning and Polyglot game design.</span>
+                            <span class="lang-cn hidden">负责 italki Instagram 账号的视频内容创作、剪辑、内容排期以及日常运营，涵盖 Polyglot Conference 社媒内容策划与 Polyglot 游戏策划。</span>
+                        </p>
+                    </div>
+
+                    <!-- Previous italki Role -->
+                    <div class="py-10 reveal">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="text-xl font-semibold text-ink">
+                                <span class="lang-en">italki — Video Ads Producer</span>
+                                <span class="lang-cn hidden">italki — 视频广告制作人</span>
+                            </h3>
+                            <span class="text-xs font-medium text-muted">2023 – 2025</span>
+                        </div>
+                        <p class="text-muted leading-relaxed">
+                            <span class="lang-en">Handled scriptwriting, storyboarding, video editing, VO artist recruiting, and MG animation design for YouTube and TikTok ad campaigns.</span>
+                            <span class="lang-cn hidden">负责 YouTube 与 TikTok 广告的脚本撰写、分镜设计、视频剪辑、配音招募以及 MG 动画包装。</span>
+                        </p>
+                    </div>
+
+                    <!-- Earlier Experience -->
+                    <div class="py-10 reveal">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="text-xl font-semibold text-ink">
+                                <span class="lang-en">Video Studios & MCNs</span>
+                                <span class="lang-cn hidden">视频工作室与 MCN 机构</span>
+                            </h3>
+                            <span class="text-xs font-medium text-muted">
+                                <span class="lang-en">Prior</span>
+                                <span class="lang-cn hidden">早期</span>
+                            </span>
+                        </div>
+                        <p class="text-muted leading-relaxed">
+                            <span class="lang-en">Produced brand content for Sweaty Betty, Kao, and Dyson; collaborated with creators including 花小雕, 郑鑫Echo, and Yawning Lion.</span>
+                            <span class="lang-cn hidden">曾为 Sweaty Betty、Kao（花王）、Dyson 等品牌制作内容，并与花小雕、郑鑫Echo、Yawning Lion 等博主合作。</span>
+                        </p>
+                    </div>
+
+                    <!-- Volunteer & Podcast -->
+                    <div class="pt-10 reveal">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="text-xl font-semibold text-ink">
+                                <span class="lang-en">月来月好 (Social Innovation) — Volunteer & Regular Host, “月有引力” Podcast</span>
+                                <span class="lang-cn hidden">月来月好（社会创新组织）— 志愿者 & 《月有引力》播客常驻主播</span>
+                            </h3>
+                            <span class="text-xs font-medium text-muted">
+                                <span class="lang-en">Volunteer</span>
+                                <span class="lang-cn hidden">志愿经历</span>
+                            </span>
+                        </div>
+                        <p class="text-muted leading-relaxed">
+                            <span class="lang-en">Regular host for the “月有引力” podcast, leading episode planning, recording, and editing across multiple releases.</span>
+                            <span class="lang-cn hidden">担任社会创新组织“月来月好”志愿者及旗下播客《月有引力》常驻主播，负责多期节目的内容策划、录制与剪辑工作。</span>
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Education & Contact -->
-    <section id="education" class="relative z-10 py-16 px-6 border-t border-slate-800/50">
-        <div class="max-w-6xl mx-auto reveal">
-            <h2 class="text-3xl font-display font-bold text-white mb-2"><span class="lang-en">Education</span><span class="lang-cn hidden">教育</span></h2>
-            <p class="text-slate-400"><span class="lang-en">Add degree, institution, and graduation year here.</span><span class="lang-cn hidden">在此补充学位、院校与毕业年份。</span></p>
-        </div>
-    </section>
+        <!-- About / Personal Section -->
+        <section id="about" class="py-20 md:py-28 border-b border-line">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-line border border-line">
+                        <img
+                            src="https://i.imgur.com/697tHCu.jpeg"
+                            alt="Personal Vibe"
+                            onerror="this.src='https://placehold.co/600x600/E2DFD7/1A1918?text=Anqi'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
 
-    <footer id="contact" class="relative z-10 py-16 px-6 border-t border-slate-800/50 bg-slate-950/50">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div>
-                <h2 class="text-3xl font-display font-bold text-white"><span class="lang-en">Let's Work Together</span><span class="lang-cn hidden">欢迎合作</span></h2>
-                <p class="text-slate-400 mt-1"><span class="lang-en">Instagram video content, editing, scheduling, and bilingual localization.</span><span class="lang-cn hidden">Instagram 视频创作、剪辑、排期运营与双语本地化。</span></p>
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted">04 / Beyond Work</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-ink">
+                        <span class="lang-en">Pop culture, stage arts & community.</span>
+                        <span class="lang-cn hidden">流行文化、舞台艺术与社群。</span>
+                    </h2>
+                    <p class="text-muted leading-relaxed text-base md:text-lg">
+                        <span class="lang-en">Since 2021, I’ve been co-running a lighthearted channel with friends where we talk about everything and anything. I volunteer with social innovation organization “月来月好” as a regular host of the “月有引力” podcast (planning, recording, and editing), and also support grassroots social media communications and street interviews.</span>
+                        <span class="lang-cn hidden">2021 年起和朋友一起做自己的小频道，侃天侃地、严肃不正经。目前也在社会创新组织“月来月好”做志愿工作，担任播客《月有引力》常驻主播（负责多期内容策划、录制及剪辑），并参与民间组织的社媒传播与街头采访。</span>
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="px-3 py-1.5 rounded-full border border-line bg-white/60 text-xs text-ink">Premiere Pro</span>
+                        <span class="px-3 py-1.5 rounded-full border border-line bg-white/60 text-xs text-ink">Final Cut Pro X</span>
+                        <span class="px-3 py-1.5 rounded-full border border-line bg-white/60 text-xs text-ink">After Effects</span>
+                        <span class="px-3 py-1.5 rounded-full border border-line bg-white/60 text-xs text-ink">DaVinci Resolve</span>
+                        <span class="px-3 py-1.5 rounded-full border border-line bg-white/60 text-xs text-ink">English (C1)</span>
+                        <span class="px-3 py-1.5 rounded-full border border-line bg-white/60 text-xs text-ink">Spanish (B2–C1)</span>
+                    </div>
+                </div>
             </div>
-            <a href="mailto:hello@example.com" class="px-7 py-3 rounded-full bg-brand text-slate-950 font-bold hover:bg-white transition-colors">hello@example.com</a>
-        </div>
-    </footer>
+        </section>
+
+        <!-- Contact Footer -->
+        <footer id="contact" class="py-20 md:py-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <div class="space-y-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted">05 / Contact</p>
+                    <h2 class="font-serif text-4xl md:text-6xl text-ink">
+                        <span class="lang-en">Let’s make something<br><em class="italic text-accent">worth watching.</em></span>
+                        <span class="lang-cn hidden">一起做点<br><em class="italic text-accent">值得看的内容。</em></span>
+                    </h2>
+                </div>
+                <div class="space-y-3 md:text-right">
+                    <a href="mailto:hello@example.com" class="inline-block px-7 py-3.5 rounded-full bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors">
+                        hello@example.com
+                    </a>
+                    <p class="text-xs text-muted">© 2026 Anqi. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
 
     <script>
+        // Bilingual toggle (EN / 中)
         const langBtn = document.getElementById('lang-switch');
         const btnEn = document.getElementById('btn-en');
         const btnCn = document.getElementById('btn-cn');
         let currentLang = 'en';
 
-        langBtn?.addEventListener('click', () => {
-            currentLang = currentLang === 'en' ? 'cn' : 'en';
-            document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', currentLang !== 'en'));
-            document.querySelectorAll('.lang-cn').forEach(el => el.classList.toggle('hidden', currentLang !== 'cn'));
-            btnEn?.classList.toggle('text-brand', currentLang === 'en');
-            btnEn?.classList.toggle('text-slate-500', currentLang !== 'en');
-            btnCn?.classList.toggle('text-brand', currentLang === 'cn');
-            btnCn?.classList.toggle('text-slate-500', currentLang !== 'cn');
-        });
+        if (langBtn) {
+            langBtn.addEventListener('click', () => {
+                currentLang = currentLang === 'en' ? 'cn' : 'en';
+                document.querySelectorAll('.lang-en').forEach(el => {
+                    el.classList.toggle('hidden', currentLang !== 'en');
+                });
+                document.querySelectorAll('.lang-cn').forEach(el => {
+                    el.classList.toggle('hidden', currentLang !== 'cn');
+                });
+                if (btnEn && btnCn) {
+                    btnEn.className = currentLang === 'en' ? 'text-ink font-semibold' : 'text-muted';
+                    btnCn.className = currentLang === 'cn' ? 'text-ink font-semibold' : 'text-muted';
+                }
+            });
+        }
 
-        const menuBtn = document.querySelector('[data-collapse-toggle="navbar-default"]');
+        // Scroll reveal animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
